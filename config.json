@@ -1,0 +1,21 @@
+{
+  "project_name": "CropSense AI",
+  "version": "1.0.0",
+  "database": "database.db",
+  "server": {
+    "host": "0.0.0.0",
+    "port": 5000,
+    "debug": true
+  },
+  "ai_pipeline": {
+    "target_size": [224, 224],
+    "models": {
+      "classifier": "crop_classifier.h5",
+      "detector": "disease_detector.h5"
+    }
+  },
+  "training_data": {
+    "train_dir": "data/training_data",
+    "test_dir": "data/testing_data"
+  }
+}

@@ -1,0 +1,51 @@
+# Environment & Secrets
+.env
+.env.*
+
+# Database & User Uploads (Confidential)
+database.db
+*.sqlite
+*.db
+uploads/
+
+# Personal Documents & Drafts
+*.docx
+*.pdf
+
+# Large Training Datasets & Checkpoints
+data/
+checkpoints/
+public/dataset_videos/
+
+# Walkthrough Video & Scratch / IDE Artifacts
+CropSense_AI_Walkthrough_LinkedIn.mp4
+*.mp4
+scratch/
+.sixth/
+screenshots_live/
+debug.log
+*.log
+
+# Python Cache & Virtual Environments
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Node / Frontend Build Outputs
+node_modules/
+dist/
+.vite/
+
+# OS / Editor Files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Optional: Uncomment below if you want a code-only repo without pretrained weights
+*.h5
+*.npz
+*.keras
