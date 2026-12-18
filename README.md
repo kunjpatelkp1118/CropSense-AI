@@ -32,10 +32,29 @@ It empowers farmers to:
 ## Three-Tier System Architecture
 
 ```mermaid
-flowchart TB
-    UI["Presentation Layer — React 18 + Vite + Tailwind CSS (Port 5173)\nDashboard • Image/Video CNN • Crop & NPK Tools • Marketplace • Offline • Admin"]
-    API["Application Logic Layer — Python Flask REST API (Port 5000)\nflask_auth • flask_ai_routes • ai_pipeline • flask_market • flask_admin"]
-    DATA["Data & Model Layer\nSQLite (database.db) • MobileNetV2 Weights (.h5 / .npz) • CSV & JSON Configs"]
+flowchart LR
+    subgraph UI["Presentation Layer • React 18 SPA (Port 5173)"]
+        direction TB
+        U1["Dashboard & 4-Zone Map"]
+        U2["Image & Video CNN Diagnostics"]
+        U3["Crop Recommender & NPK Tools"]
+        U4["E-Marketplace, Offline & Admin"]
+    end
+
+    subgraph API["Application Logic Layer • Python Flask API (Port 5000)"]
+        direction TB
+        A1["flask_auth.py • Dual Auth & Roles"]
+        A2["flask_ai_routes.py & ai_pipeline.py"]
+        A3["OpenCV Frame Sampler & Grad-CAM"]
+        A4["flask_market.py & flask_admin.py"]
+    end
+
+    subgraph DATA["Data & Model Persistence Layer"]
+        direction TB
+        D1["SQLite (database.db)"]
+        D2["MobileNetV2 Weights (.h5 / .npz)"]
+        D3["Crop_recommendation.csv & JSON Configs"]
+    end
 
     UI -->|REST JSON & Multipart HTTP| API
     API -->|SQL Queries & TensorFlow Inference| DATA
@@ -59,6 +78,29 @@ Implemented in [`ai_pipeline.py`](ai_pipeline.py):
    - **Confidence, Entropy & Top-Margin Thresholds** (`inference_thresholds.json`)
 4. **Stage 2 — Disease Detection (`disease_detector.h5`):** Classifies 35 mapped disease and healthy leaf classes (`class_mappings.json`) across Maize, Potato, Rice, Tomato, Wheat, and Non-Crop.
 5. **Explainability & Video Sampling:** Generates **Grad-CAM** attention overlays (`gradcam_*.jpg`) for both single-image scans and OpenCV multi-frame video stream analysis.
+
+---
+
+## Datasets & Data Sources
+
+The models and agronomic engine in CropSense AI were trained and evaluated using a curated multi-crop leaf image dataset (**77,818 total images**) and a tabular soil/climate dataset (**2,200 samples**):
+
+### 1. Multi-Crop Leaf Disease & OOD Image Dataset (`data/` — Excluded from Repo)
+Compiled from public open-access agricultural datasets (including **PlantVillage** and **Kaggle** multi-crop leaf disease collections for Maize, Potato, Rice, Tomato, and Wheat), combined with a custom `others_non_crop` negative set for Out-of-Distribution (OOD) rejection:
+
+| Category | Classes | Training Images | Testing Images | Total |
+| :--- | :---: | :---: | :---: | :---: |
+| **Wheat** | 5 (`BlackPoint`, `FusariumFootRot`, `HealthyLeaf`, `LeafBlight`, `WheatBlast`) | 24,701 | 6,177 | 30,878 |
+| **Potato** | 7 (`Bacteria`, `Fungi`, `Healthy`, `Nematode`, `Pest`, `Phytopthora`, `Virus`) | 18,953 | 4,743 | 23,696 |
+| **Tomato** | 10 (Bacterial Spot, Early/Late Blight, Leaf Mold, Septoria, Spider Mites, Target Spot, Mosaic/TYLCV, Healthy) | 10,461 | 2,622 | 13,083 |
+| **Rice** | 8 (`Bacterial Leaf Blight`, `Brown Spot`, `Healthy`, `Leaf Blast`, `Leaf scald`, `Narrow Brown Leaf Spot`, `Rice Hispa`, `Sheath Blight`) | 4,148 | 1,040 | 5,188 |
+| **Maize** | 4 (`Blight`, `Common_Rust`, `Gray_Leaf_Spot`, `Healthy`) | 1,058 | 3,315 | 4,373 |
+| **Others (Non-Crop)** | 1 (`non_crop` — OOD negative samples) | 500 | 100 | 600 |
+| **Total** | **35 Classes** | **59,821** | **17,997** | **77,818** |
+
+### 2. Agronomic Crop Recommendation Dataset (`Crop_recommendation.csv`)
+- **Source:** Public **Kaggle Crop Recommendation Dataset** (`N`, `P`, `K`, `temperature`, `humidity`, `ph`, `rainfall`, `label`), extended with **`soilType`** (`Loamy`, `Clay`, `Sandy`, `Silt`) and **`season`** (`Kharif`, `Rabi`, `Zaid`) columns.
+- **Size:** **2,200 labeled samples** across **22 crops** (`apple`, `banana`, `blackgram`, `chickpea`, `coconut`, `coffee`, `cotton`, `grapes`, `jute`, `kidneybeans`, `lentil`, `maize`, `mango`, `mothbeans`, `mungbean`, `muskmelon`, `orange`, `papaya`, `pigeonpeas`, `pomegranate`, `rice`, `watermelon`).
 
 ---
 
