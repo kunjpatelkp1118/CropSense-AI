@@ -83,23 +83,22 @@ Implemented in [`ai_pipeline.py`](ai_pipeline.py):
 
 ## Datasets & Data Sources
 
-The models and agronomic engine in CropSense AI were trained and evaluated using a curated multi-crop leaf image dataset (**77,818 total images**) and a tabular soil/climate dataset (**2,200 samples**):
+The models and agronomic engine in CropSense AI were trained and evaluated using **77,818 leaf & non-crop images** sourced from Kaggle/PlantVillage agricultural repositories and **2,200 tabular soil/climate records**:
 
 ### 1. Multi-Crop Leaf Disease & OOD Image Dataset (`data/` — Excluded from Repo)
-Compiled from public open-access agricultural datasets (including **PlantVillage** and **Kaggle** multi-crop leaf disease collections for Maize, Potato, Rice, Tomato, and Wheat), combined with a custom `others_non_crop` negative set for Out-of-Distribution (OOD) rejection:
 
-| Category | Classes | Training Images | Testing Images | Total |
-| :--- | :---: | :---: | :---: | :---: |
-| **Wheat** | 5 (`BlackPoint`, `FusariumFootRot`, `HealthyLeaf`, `LeafBlight`, `WheatBlast`) | 24,701 | 6,177 | 30,878 |
-| **Potato** | 7 (`Bacteria`, `Fungi`, `Healthy`, `Nematode`, `Pest`, `Phytopthora`, `Virus`) | 18,953 | 4,743 | 23,696 |
-| **Tomato** | 10 (Bacterial Spot, Early/Late Blight, Leaf Mold, Septoria, Spider Mites, Target Spot, Mosaic/TYLCV, Healthy) | 10,461 | 2,622 | 13,083 |
-| **Rice** | 8 (`Bacterial Leaf Blight`, `Brown Spot`, `Healthy`, `Leaf Blast`, `Leaf scald`, `Narrow Brown Leaf Spot`, `Rice Hispa`, `Sheath Blight`) | 4,148 | 1,040 | 5,188 |
-| **Maize** | 4 (`Blight`, `Common_Rust`, `Gray_Leaf_Spot`, `Healthy`) | 1,058 | 3,315 | 4,373 |
-| **Others (Non-Crop)** | 1 (`non_crop` — OOD negative samples) | 500 | 100 | 600 |
-| **Total** | **35 Classes** | **59,821** | **17,997** | **77,818** |
+| Category | Classes | Training | Testing | Total | Kaggle / Primary Source |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Wheat** | 5 (`BlackPoint`, `FusariumFootRot`, `HealthyLeaf`, `LeafBlight`, `WheatBlast`) | 24,701 | 6,177 | 30,878 | [Kaggle — Wheat Plant Diseases](https://www.kaggle.com/datasets/kushagra3204/wheat-plant-diseases) / [Wheat Leaf Disease Search](https://www.kaggle.com/datasets?search=Wheat+Leaf+Disease+Dataset+BlackPoint+FusariumFootRot) |
+| **Potato** | 7 (`Bacteria`, `Fungi`, `Healthy`, `Nematode`, `Pest`, `Phytopthora`, `Virus`) | 18,953 | 4,743 | 23,696 | [Mendeley DOI: 10.17632/ptz377bwb8.1](https://data.mendeley.com/datasets/ptz377bwb8/1) • [Kaggle Mirror Search](https://www.kaggle.com/datasets?search=Potato+Leaf+Disease+Dataset+Uncontrolled+Environment) |
+| **Tomato** | 10 (Bacterial Spot, Early/Late Blight, Leaf Mold, Septoria, Spider Mites, Target Spot, Mosaic/TYLCV, Healthy) | 10,461 | 2,622 | 13,083 | [Kaggle — Tomato Leaf Disease Detection (`kaustubhb999/tomatoleaf`)](https://www.kaggle.com/datasets/kaustubhb999/tomatoleaf) |
+| **Rice** | 8 (`Bacterial Leaf Blight`, `Brown Spot`, `Healthy`, `Leaf Blast`, `Leaf scald`, `Narrow Brown Leaf Spot`, `Rice Hispa`, `Sheath Blight`) | 4,148 | 1,040 | 5,188 | [Kaggle — Rice Leaf Spot Disease Dataset](https://www.kaggle.com/datasets/hadiurrahmannabil/rice-leaf-spot-disease-annotated-dataset) • [8-Class Rice Search](https://www.kaggle.com/datasets?search=Rice+Leaf+Disease+Sheath+Blight+Rice+Hispa) |
+| **Maize** | 4 (`Blight`, `Common_Rust`, `Gray_Leaf_Spot`, `Healthy`) | 1,058 | 3,315 | 4,373 | [Kaggle — Corn or Maize Leaf Disease (`smaranjitghose`)](https://www.kaggle.com/datasets/smaranjitghose/corn-or-maize-leaf-disease-dataset) |
+| **Others (Non-Crop)** | 1 (`non_crop` — OOD negative samples) | 500 | 100 | 600 | Custom negative / non-plant OOD sample collection |
+| **Total** | **35 Classes** | **59,821** | **17,997** | **77,818** | — |
 
 ### 2. Agronomic Crop Recommendation Dataset (`Crop_recommendation.csv`)
-- **Source:** Public **Kaggle Crop Recommendation Dataset** (`N`, `P`, `K`, `temperature`, `humidity`, `ph`, `rainfall`, `label`), extended with **`soilType`** (`Loamy`, `Clay`, `Sandy`, `Silt`) and **`season`** (`Kharif`, `Rabi`, `Zaid`) columns.
+- **Source:** [Kaggle — Crop Recommendation Dataset (`atharvaingle/crop-recommendation-dataset`)](https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset) (`N`, `P`, `K`, `temperature`, `humidity`, `ph`, `rainfall`, `label`), extended locally with **`soilType`** (`Loamy`, `Clay`, `Sandy`, `Silt`) and **`season`** (`Kharif`, `Rabi`, `Zaid`) columns.
 - **Size:** **2,200 labeled samples** across **22 crops** (`apple`, `banana`, `blackgram`, `chickpea`, `coconut`, `coffee`, `cotton`, `grapes`, `jute`, `kidneybeans`, `lentil`, `maize`, `mango`, `mothbeans`, `mungbean`, `muskmelon`, `orange`, `papaya`, `pigeonpeas`, `pomegranate`, `rice`, `watermelon`).
 
 ---
